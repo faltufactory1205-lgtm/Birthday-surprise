@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+  color:white;
+  background:#ffd6e7;
+}
+
+/* Background */
+
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+
+  background:
+  linear-gradient(rgba(255,192,203,0.35), rgba(255,182,193,0.35)),
+  url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1200&auto=format&fit=crop');
+
+  background-size:cover;
+  background-position:center;
+
+  z-index:-2;
+
+  filter:blur(3px);
+  transform:scale(1.05);
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.2);
+  z-index:-1;
+}
+
+/* Slides */
+
+.slide{
+  width:100%;
+  min-height:100vh;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  position:absolute;
+  inset:0;
+
+  padding:20px;
+  text-align:center;
+
+  transition:1s;
+}
+
+.hidden{
+  opacity:0;
+  pointer-events:none;
+  transform:translateX(100%);
+}
+
+/* Countdown */
+
+.countdown{
+  font-size:5rem;
+  font-weight:700;
+  margin-bottom:20px;
+  text-shadow:0 0 20px rgba(255,255,255,0.8);
+  z-index:10;
+}
+
+/* Title */
+
+.title{
+  font-family:'Sacramento', cursive;
+  font-size:5rem;
+  z-index:10;
+  text-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+.message{
+  margin-top:10px;
+  max-width:700px;
+  line-height:1.8;
+
+  background:rgba(255,255,255,0.15);
+  padding:25px;
+  border-radius:25px;
+
+  backdrop-filter:blur(10px);
+
+  z-index:10;
+}
+
+/* Buttons */
+
+.next-btn,
+.cake-btn{
+
+  margin-top:30px;
+
+  padding:14px 30px;
+
+  border:none;
+  border-radius:50px;
+
+  background:white;
+  color:#ff4081;
+
+  font-size:1rem;
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:0.3s;
+
+  z-index:10;
+}
+
+.next-btn:hover,
+.cake-btn:hover{
+
+  transform:scale(1.08);
+
+  background:#ff4081;
+  color:white;
+}
+
+/* Floating Photos */
+
+.floating-gallery{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+}
+
+.float-photo{
+  position:absolute;
+  width:130px;
+
+  animation:floatUp linear infinite;
+}
+
+.float-photo img{
+
+  width:100%;
+  height:180px;
+
+  object-fit:cover;
+
+  border-radius:25px;
+
+  border:4px solid rgba(255,255,255,0.7);
+
+  box-shadow:0 10px 20px rgba(0,0,0,0.25);
+}
+
+.balloon{
+  position:absolute;
+  top:-40px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:35px;
+}
+
+@keyframes floatUp{
+
+  from{
+    transform:translateY(120vh);
+  }
+
+  to{
+    transform:translateY(-150vh);
+  }
+
+}
+
+/* Celebration */
+
+.scene-wrapper{
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  gap:50px;
+  flex-wrap:wrap;
+}
+
+.doll-character{
+  position:relative;
+  transition:2s;
+}
+
+.animated-doll{
+  width:220px;
+  transition:1s;
+}
+
+.cake-emoji{
+  font-size:110px;
+}
+
+.candles{
+  font-size:35px;
+  margin-top:-20px;
+  transition:1s;
+}
+
+.smoke{
+  opacity:0;
+  font-size:40px;
+  transition:1s;
+}
+
+.cut-cake{
+  display:none;
+  font-size:110px;
+  animation:bounce 1s infinite;
+}
+
+.knife-hand{
+  position:absolute;
+  right:-10px;
+  top:120px;
+
+  opacity:0;
+
+  font-size:40px;
+}
+
+/* Doll Actions */
+
+.walk{
+  transform:translateX(80px);
+}
+
+.blow{
+  transform:translateX(80px) rotate(-10deg);
+}
+
+.cutting .knife-hand{
+  opacity:1;
+  animation:cutAnim 0.5s infinite alternate;
+}
+
+@keyframes cutAnim{
+
+  from{
+    transform:rotate(20deg);
+  }
+
+  to{
+    transform:rotate(-20deg);
+  }
+
+}
+
+/* Bounce */
+
+@keyframes bounce{
+
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-10px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+
+}
+
+/* Floating Hearts */
+
+.heart{
+
+  position:fixed;
+
+  bottom:-20px;
+
+  font-size:20px;
+
+  animation:heartFloat linear forwards;
+
+  z-index:999;
+}
+
+@keyframes heartFloat{
+
+  to{
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+
+}
+
+/* Mobile */
+
+@media(max-width:600px){
+
+  .title{
+    font-size:3.5rem;
+  }
+
+  .message{
+    font-size:0.95rem;
+  }
+
+  .animated-doll{
+    width:170px;
+  }
+
+  .cake-emoji,
+  .cut-cake{
+    font-size:90px;
+  }
+
+  .float-photo{
+    width:100px;
+  }
+
+  .countdown{
+    font-size:3.5rem;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<!-- MUSIC -->
+
+<audio id="bgMusic" preload="auto" loop>
+  <source src="./bairan.mp3" type="audio/mpeg">
+</audio>
+
+<!-- FIRST SLIDE -->
+
+<section class="slide" id="slide1">
+
+  <!-- Floating Photos -->
+
+  <div class="floating-gallery">
+
+    <div class="float-photo" style="left:5%; animation-duration:14s;">
+      <div class="balloon">💖</div>
+      <img src="./photo1.jpeg">
+    </div>
+
+    <div class="float-photo" style="left:25%; animation-duration:18s;">
+      <div class="balloon">🎈</div>
+      <img src="./photo2.jpeg">
+    </div>
+
+    <div class="float-photo" style="left:45%; animation-duration:16s;">
+      <div class="balloon">💘</div>
+      <img src="./photo3.jpeg">
+    </div>
+
+    <div class="float-photo" style="left:70%; animation-duration:20s;">
+      <div class="balloon">🎀</div>
+      <img src="./photo4.jpeg">
+    </div>
+
+    <div class="float-photo" style="left:85%; animation-duration:15s;">
+      <div class="balloon">💕</div>
+      <img src="./photo5.jpeg">
+    </div>
+
+  </div>
+
+  <!-- Countdown -->
+
+  <div class="countdown" id="countdown">
+    20
+  </div>
+
+  <h1 class="title">
+    Happy Birthday My Love ❤️
+  </h1>
+
+  <div class="message">
+
+    From the moment you entered my life,
+    everything became softer,
+    brighter and infinitely more beautiful ✨
+
+    <br><br>
+
+    You are my favorite person,
+    my peace,
+    and my happiest place 💕
+
+    <br><br>
+
+    Today is all about celebrating YOU ❤️
+
+  </div>
+
+  <button class="next-btn" onclick="nextSlide()">
+    Next Surprise ➜
+  </button>
+
+</section>
+
+<!-- SECOND SLIDE -->
+
+<section class="slide hidden" id="slide2">
+
+  <div class="scene-wrapper">
+
+    <div id="dollCharacter" class="doll-character">
+
+      <img
+      src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png"
+      class="animated-doll">
+
+      <div class="knife-hand">
+        🔪
+      </div>
+
+    </div>
+
+    <div>
+
+      <div id="cakeEmoji" class="cake-emoji">
+        🎂
+      </div>
+
+      <div id="candles" class="candles">
+        🕯️ 🕯️ 🕯️
+      </div>
+
+      <div id="smoke" class="smoke">
+        💨
+      </div>
+
+      <div id="cutCake" class="cut-cake">
+        🍰
+      </div>
+
+    </div>
+
+  </div>
+
+  <button class="cake-btn" onclick="startCelebration()">
+    🎉 Start Celebration
+  </button>
+
+  <div id="celebrationText"
+  style="margin-top:25px;font-size:1.2rem;font-weight:600;">
+
+    Ready for the magical celebration ✨
+
+  </div>
+
+</section>
+
+<!-- THIRD SLIDE -->
+
+<section class="slide hidden" id="slide3">
+
+  <h1 class="title">
+    Our Beautiful Memories ❤️
+  </h1>
+
+  <div class="floating-gallery">
+
+    <div class="float-photo" style="left:5%; animation-duration:14s;">
+      <div class="balloon">💖</div>
+      <img src="./photo1.jpeg">
+    </div>
+
+    <div class="float-photo" style="left:25%; animation-duration:18s;">
+      <div class="balloon">🎈</div>
+      <img src="./photo2.jpeg">
+    </div>
+
+    <div class="float-photo" style="left:45%; animation-duration:16s;">
+      <div class="balloon">💘</div>
+      <img src="./photo3.jpeg">
+    </div>
+
+    <div class="float-photo" style="left:70%; animation-duration:20s;">
+      <div class="balloon">🎀</div>
+      <img src="./photo4.jpeg">
+    </div>
+
+    <div class="float-photo" style="left:85%; animation-duration:15s;">
+      <div class="balloon">💕</div>
+      <img src="./photo5.jpeg">
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+
+/* MUSIC + COUNTDOWN */
+
+const music =
+document.getElementById("bgMusic");
+
+let timeLeft = 20;
+
+const countdown =
+document.getElementById("countdown");
+
+const nextBtn =
+document.querySelector(".next-btn");
+
+/* Hide button initially */
+
+nextBtn.style.display = "none";
+
+/* Start music */
+
+function startMusic(){
+
+  music.play();
+
+  document.removeEventListener("click", startMusic);
+  document.removeEventListener("touchstart", startMusic);
+
+}
+
+document.addEventListener("click", startMusic);
+document.addEventListener("touchstart", startMusic);
+
+/* Countdown */
+
+countdown.innerHTML = timeLeft;
+
+const timer = setInterval(() => {
+
+  timeLeft--;
+
+  countdown.innerHTML = timeLeft;
+
+  if(timeLeft <= 0){
+
+    clearInterval(timer);
+
+    countdown.innerHTML = "❤️";
+
+    nextBtn.style.display = "inline-block";
+
+    nextBtn.style.animation =
+    "bounce 1s infinite";
+
+    confetti({
+      particleCount:250,
+      spread:180
+    });
+
+  }
+
+},1000);
+
+/* NEXT SLIDE */
+
+function nextSlide(){
+
+  document.getElementById("slide1")
+  .classList.add("hidden");
+
+  document.getElementById("slide2")
+  .classList.remove("hidden");
+
+  confetti({
+    particleCount:150,
+    spread:120,
+    origin:{ y:0.6 }
+  });
+
+}
+
+/* CELEBRATION */
+
+function startCelebration(){
+
+  const doll =
+  document.getElementById("dollCharacter");
+
+  const candles =
+  document.getElementById("candles");
+
+  const smoke =
+  document.getElementById("smoke");
+
+  const cake =
+  document.getElementById("cakeEmoji");
+
+  const cutCake =
+  document.getElementById("cutCake");
+
+  const text =
+  document.getElementById("celebrationText");
+
+  text.innerHTML =
+  "🎀 Doll is coming to celebrate...";
+
+  doll.classList.add("walk");
+
+  confetti({
+    particleCount:100,
+    spread:90
+  });
+
+  setTimeout(()=>{
+
+    text.innerHTML =
+    "💨 Doll is blowing the candles...";
+
+    doll.classList.add("blow");
+
+    candles.style.opacity = "0";
+
+    smoke.style.opacity = "1";
+
+    confetti({
+      particleCount:200,
+      spread:120
+    });
+
+  },3000);
+
+  setTimeout(()=>{
+
+    text.innerHTML =
+    "🍰 Doll is cutting the cake...";
+
+    doll.classList.add("cutting");
+
+    confetti({
+      particleCount:250,
+      spread:180
+    });
+
+  },5500);
+
+  setTimeout(()=>{
+
+    cake.style.display = "none";
+
+    candles.style.display = "none";
+
+    smoke.style.display = "none";
+
+    cutCake.style.display = "block";
+
+    text.innerHTML =
+    "❤️ Happy Birthday My Love ❤️";
+
+    confetti({
+      particleCount:500,
+      spread:360
+    });
+
+  },8000);
+
+  setTimeout(()=>{
+
+    document.getElementById("slide2")
+    .classList.add("hidden");
+
+    document.getElementById("slide3")
+    .classList.remove("hidden");
+
+  },12000);
+
+}
+
+/* Floating Hearts */
+
+setInterval(()=>{
+
+  const heart =
+  document.createElement("div");
+
+  heart.classList.add("heart");
+
+  heart.innerHTML = "💖";
+
+  heart.style.left =
+  Math.random() * window.innerWidth + "px";
+
+  heart.style.animationDuration =
+  (3 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+
+    heart.remove();
+
+  },7000);
+
+},500);
+
+</script>
+
+</body>
+</html>
